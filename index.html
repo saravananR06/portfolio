@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saravanan R - Backend Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: profilePulse 4s ease-in-out infinite, gradientRotate 8s linear infinite;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes profilePulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            animation: textShimmer 3s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes textShimmer {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .bio {
+            font-size: 1.1em;
+            color: #fff;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        .card h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(135deg, #ff6b6b, #4ecdc4) 1;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: skillPulse 3s ease-in-out infinite;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .skill:hover::after {
+            width: 200px;
+            height: 200px;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes skillPulse {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            border-radius: 15px;
+            color: white;
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+            opacity: 0;
+            animation: slideInRight 0.6s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info li:nth-child(1) { animation-delay: 0.1s; }
+        .contact-info li:nth-child(2) { animation-delay: 0.2s; }
+        .contact-info li:nth-child(3) { animation-delay: 0.3s; }
+        .contact-info li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInRight {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .contact-info li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .contact-info li:hover::before {
+            left: 100%;
+        }
+
+        .contact-info li:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .projects {
+            margin-top: 20px;
+        }
+
+        .project {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            color: white;
+            transition: all 0.4s ease;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: projectAppear 0.6s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project:nth-child(1) { animation-delay: 0.2s; }
+        .project:nth-child(2) { animation-delay: 0.4s; }
+        .project:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes projectAppear {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .project::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project:hover::before {
+            opacity: 1;
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .project:hover {
+            transform: scale(1.03) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .project h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            color: #fff;
+            animation: fadeInUp 2s ease-out 1s both;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            animation: float 8s ease-in-out infinite;
+            backdrop-filter: blur(2px);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg); 
+                opacity: 0.3;
+            }
+            33% { 
+                transform: translateY(-30px) translateX(20px) rotate(120deg); 
+                opacity: 0.6;
+            }
+            66% { 
+                transform: translateY(10px) translateX(-15px) rotate(240deg); 
+                opacity: 0.4;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 120px; height: 120px; top: 5%; left: 85%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 70%; left: 5%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 85%; left: 75%; animation-delay: 4s;"></div>
+        <div class="floating-circle" style="width: 60px; height: 60px; top: 40%; left: 90%; animation-delay: 6s;"></div>
+        <div class="floating-circle" style="width: 90px; height: 90px; top: 60%; left: 3%; animation-delay: 8s;"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="profile-img">SR</div>
+            <h1>Saravanan R</h1>
+            <p class="subtitle">Backend Developer</p>
+            <p class="bio">Passionate backend developer specializing in building robust, scalable server-side applications. Experienced in modern technologies and containerization solutions.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill">JavaScript</div>
+                    <div class="skill">Python</div>
+                    <div class="skill">Docker</div>
+                    <div class="skill">Node.js</div>
+                    <div class="skill">APIs</div>
+                    <div class="skill">Databases</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Contact Information</h2>
+                <ul class="contact-info">
+                    <li>📧 Email: saravanan.r@example.com</li>
+                    <li>💼 LinkedIn: /in/saravanan-r</li>
+                    <li>🐙 GitHub: /saravanan-r</li>
+                    <li>📱 Phone: +91 XXXXX XXXXX</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Featured Projects</h2>
+                <div class="projects">
+                    <div class="project">
+                        <h3>REST API Service</h3>
+                        <p>Built a scalable REST API using Python/Flask with Docker containerization and database integration.</p>
+                    </div>
+                    <div class="project">
+                        <h3>Microservices Architecture</h3>
+                        <p>Developed microservices using Node.js and Docker, implementing efficient inter-service communication.</p>
+                    </div>
+                    <div class="project">
+                        <h3>Data Processing Pipeline</h3>
+                        <p>Created automated data processing workflows using Python and containerized deployment strategies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>About Me</h2>
+                <p>I'm a dedicated backend developer with a strong foundation in JavaScript and Python development. My expertise extends to containerization with Docker, enabling me to create scalable and maintainable applications.</p>
+                <br>
+                <p>I'm passionate about clean code, efficient algorithms, and building systems that can handle real-world challenges. Always eager to learn new technologies and contribute to innovative projects.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Saravanan R. All rights reserved.</p>
+            <p>Built with passion and modern web technologies</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth scrolling and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to skills with enhanced animation
+            const skills = document.querySelectorAll('.skill');
+            skills.forEach((skill, index) => {
+                skill.style.animationDelay = `${index * 0.1}s`;
+                
+                skill.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.9) rotateY(180deg)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px) scale(1.1) rotateY(0deg)';
+                        setTimeout(() => {
+                            this.style.transform = 'translateY(-5px) scale(1.05)';
+                        }, 200);
+                    }, 150);
+                });
+            });
+
+            // Enhanced parallax effect
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.floating-circle');
+                
+                parallaxElements.forEach((element, index) => {
+                    const speed = 0.3 + (index * 0.1);
+                    const xMove = Math.sin(scrolled * 0.01 + index) * 20;
+                    const yMove = scrolled * speed;
+                    const rotation = scrolled * 0.2 + (index * 45);
+                    
+                    element.style.transform = `translateY(${yMove}px) translateX(${xMove}px) rotate(${rotation}deg)`;
+                });
+
+                // Parallax effect for cards
+                const cards = document.querySelectorAll('.card');
+                cards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    const speed = 0.1 + (index * 0.02);
+                    const yPos = -(scrolled * speed);
+                    card.style.transform = `translate3d(0, ${yPos}px, 0)`;
+                });
+            });
+
+            // Enhanced typing effect with cursor
+            const subtitle = document.querySelector('.subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.innerHTML = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    subtitle.innerHTML += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 150);
+                } else {
+                    // Add blinking cursor
+                    subtitle.innerHTML += '<span class="cursor">|</span>';
+                    const cursor = subtitle.querySelector('.cursor');
+                    setInterval(() => {
+                        cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+                    }, 500);
+                }
+            };
+            
+            setTimeout(typeWriter, 1500);
+
+            // Add random floating particles
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    width: 4px;
+                    height: 4px;
+                    background: rgba(255, 255, 255, 0.6);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: -1;
+                    animation: particleFloat 8s linear infinite;
+                `;
+                
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 8000);
+            }
+
+            // Create particles periodically
+            setInterval(createParticle, 2000);
+
+            // Add CSS for particle animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes particleFloat {
+                    from {
+                        transform: translateY(100vh) rotate(0deg);
+                        opacity: 0;
+                    }
+                    10% {
+                        opacity: 1;
+                    }
+                    90% {
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateY(-100px) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+                .cursor {
+                    color: #4ecdc4;
+                    font-weight: bold;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
